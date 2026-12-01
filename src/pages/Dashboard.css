@@ -260,3 +260,296 @@ html, body, #root { margin: 0; min-height: 100%; }
     align-items: stretch;
   }
 }
+
+/* FORMULARIO IZQUIERDO + TABLA DERECHA */
+
+.libros-admin.libros-admin--compacta {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(320px, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.libros-admin--compacta > .admin-panel {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* PANEL DERECHO */
+
+.admin-listado-panel {
+  min-width: 0;
+}
+
+.admin-listado-panel h3 {
+  margin-bottom: 8px;
+}
+
+.admin-listado-panel > p {
+  margin-bottom: 20px;
+}
+
+/* BUSCADOR */
+
+.admin-busqueda-compacta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #d3deec;
+  border-radius: 9px;
+  padding: 0 12px;
+  background: white;
+  color: #4772a4;
+  margin-bottom: 18px;
+}
+
+.admin-busqueda-compacta input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  outline: none;
+  padding: 13px 0;
+  font-size: 13px;
+  color: #17365c;
+}
+
+/* TABLA DE LIBROS */
+
+.admin-listado-contenedor {
+  width: 100%;
+  max-height: 365px;
+  overflow-y: auto;
+  border: 1px solid #e2e9f2;
+  border-radius: 9px;
+}
+
+.admin-listado-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 13px;
+  text-align: left;
+}
+
+.admin-listado-tabla th {
+  padding: 12px 10px;
+  background: #edf4ff;
+  color: #153e76;
+  font-weight: 700;
+}
+
+.admin-listado-tabla th:last-child {
+  width: 30%;
+}
+
+.admin-listado-tabla td {
+  padding: 13px 10px;
+  border-top: 1px solid #e8edf5;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+}
+
+.admin-listado-tabla td strong {
+  display: block;
+  color: #17365c;
+  font-size: 13px;
+  margin-bottom: 5px;
+}
+
+.admin-libro-detalle {
+  display: block;
+  color: #6b7c93;
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+.admin-libro-stock {
+  display: inline-block;
+  margin-top: 7px;
+  font-size: 11px;
+  color: #175a9f;
+  font-weight: 700;
+}
+
+.admin-listado-tabla tbody tr:hover {
+  background: #f5f9ff;
+}
+
+.admin-listado-tabla .admin-libro-activo {
+  background: #e9f3ff;
+}
+
+/* BOTÓN EDITAR */
+
+.admin-listado-editar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 8px 9px;
+  border: 1px solid #c5d9f2;
+  border-radius: 7px;
+  background: #e8f2ff;
+  color: #164f94;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.admin-listado-editar:hover {
+  background: #d5e8ff;
+}
+
+/* PAGINACIÓN */
+
+.admin-listado-paginacion {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 15px;
+  color: #667b97;
+  font-size: 12px;
+}
+
+.admin-listado-paginacion > div {
+  display: flex;
+  gap: 7px;
+}
+
+.admin-listado-paginacion button {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 6px;
+  background: #114985;
+  color: white;
+  cursor: pointer;
+}
+
+.admin-listado-paginacion button:disabled {
+  background: #d9e2ee;
+  color: #8b9aab;
+  cursor: not-allowed;
+}
+
+/* BOTÓN NUEVO LIBRO */
+
+.admin-nuevo-libro {
+  margin-top: 20px;
+  padding: 11px 16px;
+  background: #0c447f;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.admin-nuevo-libro:hover {
+  background: #0a3462;
+}
+
+.admin-listado-vacio {
+  padding: 20px 10px;
+  text-align: center;
+  color: #7b8a9c;
+  font-size: 13px;
+}
+
+.admin-libros-mensaje {
+  margin-top: 15px;
+  color: #174d89;
+  font-weight: 600;
+}
+
+/* PANTALLAS PEQUEÑAS */
+
+@media (max-width: 1050px) {
+  .libros-admin.libros-admin--compacta {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* CONTROLES DE GESTIÓN DE USUARIOS */
+
+.usuarios-controles {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.usuarios-filtro-estado {
+  padding: 12px;
+  border: 1px solid #cfdbe9;
+  border-radius: 8px;
+  background: white;
+  color: #17365c;
+  cursor: pointer;
+}
+
+/* BOTONES DE ESTADO */
+
+.usuario-boton-desactivar,
+.usuario-boton-reactivar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.usuario-boton-desactivar {
+  background: #fff1f1;
+  border: 1px solid #f2b9b9;
+  color: #b42323;
+}
+
+.usuario-boton-desactivar:hover {
+  background: #ffe0e0;
+}
+
+.usuario-boton-reactivar {
+  background: #eaf8ee;
+  border: 1px solid #b9e5c5;
+  color: #16723c;
+}
+
+.usuario-boton-reactivar:hover {
+  background: #d8f3e1;
+}
+
+.usuario-boton-desactivar:disabled,
+.usuario-boton-reactivar:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.usuario-protegido {
+  color: #7a8797;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.usuarios-mensaje {
+  margin: 15px 0;
+  color: #174d89;
+  font-weight: 600;
+}
+
+/* PERMITIR DESPLAZAMIENTO SI LA TABLA ES ANCHA */
+
+.usuarios-tabla {
+  overflow-x: auto;
+}
+
+.usuarios-tabla table {
+  min-width: 850px;
+}

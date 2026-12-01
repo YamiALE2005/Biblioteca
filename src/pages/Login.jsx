@@ -1,3 +1,4 @@
+
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { apiRequest } from '../services/api';
@@ -35,7 +36,12 @@ const Login = () => {
       localStorage.setItem('token', datos.token);
       localStorage.setItem('usuario', JSON.stringify(datos.user));
 
-      navigate('/catalogo');
+      // Redirigir según el rol
+      if (datos.user?.rol === 'ADMIN') {
+        navigate('/dashboard', { replace: true });
+      } else {
+        navigate('/catalogo', { replace: true });
+      }
 
     } catch (error) {
       alert(error.message);
@@ -95,9 +101,11 @@ const Login = () => {
               onClick={() => setMostrarPassword(!mostrarPassword)}
             >
               <img
-                src={mostrarPassword
-                  ? '/images/icono-ocultar.svg'
-                  : '/images/icono-ojo.svg'}
+                src={
+                  mostrarPassword
+                    ? '/images/icono-ocultar.svg'
+                    : '/images/icono-ojo.svg'
+                }
                 alt="Mostrar u ocultar contraseña"
               />
             </button>

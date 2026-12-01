@@ -8,7 +8,8 @@ import {
   LayoutDashboard,
   ArrowLeft,
   ChevronRight,
-  BookOpen
+  BookOpen,
+  LogOut
 } from 'lucide-react';
 import './Perfil.css';
 
@@ -19,14 +20,24 @@ export default function Perfil() {
 
   const esAdmin = usuario?.rol === 'ADMIN';
 
+  const cerrarSesion = () => {
+    localStorage.removeItem('token');
+    localStorage.removeItem('usuario');
+
+    window.location.replace('/login');
+  };
+
   return (
     <div className="perfil-pagina">
       <div className="perfil-contenedor">
 
         <div className="perfil-navegacion">
-          <Link to="/catalogo" className="perfil-volver">
+          <Link
+            to={esAdmin ? '/dashboard' : '/catalogo'}
+            className="perfil-volver"
+          >
             <ArrowLeft size={18} />
-            Volver al catálogo
+            {esAdmin ? 'Volver al panel' : 'Volver al catálogo'}
           </Link>
 
           <div className="perfil-marca">
@@ -141,7 +152,17 @@ export default function Perfil() {
               </Link>
             </div>
           )}
+        </div>
 
+        <div className="perfil-acciones">
+          <button
+            type="button"
+            className="perfil-cerrar-sesion"
+            onClick={cerrarSesion}
+          >
+            <LogOut size={19} />
+            Cerrar sesión
+          </button>
         </div>
 
         <p className="perfil-pie">

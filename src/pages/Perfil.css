@@ -274,3 +274,38 @@
     width: 100%;
   }
 }
+
+/* BOTÓN CERRAR SESIÓN */
+
+.perfil-acciones {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 24px;
+}
+
+.perfil-cerrar-sesion {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 22px;
+  background: #ffffff;
+  color: #b42335;
+  border: 1px solid #f1c5cc;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.perfil-cerrar-sesion:hover {
+  background: #fff0f2;
+  border-color: #d93b50;
+  transform: translateY(-2px);
+}
+
+.perfil-cerrar-sesion:focus-visible {
+  outline: 3px solid #f1a5ae;
+  outline-offset: 3px;
+}
